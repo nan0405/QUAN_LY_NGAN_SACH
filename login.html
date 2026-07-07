@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login | MyBudget</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005321",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-dim": "#d4ddd0",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-container": "#ef9900",
+                        "error": "#ba1a1a",
+                        "on-surface": "#161d16",
+                        "surface": "#f3fcef",
+                        "on-primary-fixed": "#002109",
+                        "on-tertiary-fixed": "#2a1700",
+                        "inverse-primary": "#4ae176",
+                        "tertiary": "#855300",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#dce5d9",
+                        "primary-fixed": "#6bff8f",
+                        "on-primary-container": "#004b1e",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#ebf3e7",
+                        "inverse-surface": "#2a322a",
+                        "surface-tint": "#006e2f",
+                        "primary-container": "#22c55e",
+                        "on-secondary-fixed": "#001a42",
+                        "on-background": "#161d16",
+                        "on-secondary-container": "#fefcff",
+                        "secondary-container": "#2170e4",
+                        "surface-bright": "#f3fcef",
+                        "on-tertiary-container": "#5c3800",
+                        "outline-variant": "#bccbb9",
+                        "surface-container-high": "#e2ebde",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#3d4a3d",
+                        "surface-container-highest": "#dce5d9",
+                        "on-error": "#ffffff",
+                        "outline": "#6d7b6c",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#edf6ea",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e8f0e4",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "secondary": "#0058be",
+                        "primary": "#006e2f",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb8",
+                        "background": "#f8fafc",
+                        "secondary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "base": "4px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "caption": ["Inter"],
+                        "display": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        .primary-btn {
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .primary-btn:active {
+            transform: scale(0.98);
+        }
+
+        .input-focus:focus {
+            outline: none;
+            border-color: #22C55E;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-md">
+    <!-- Background Decoration (Subtle) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-secondary-container/5 rounded-full blur-3xl"></div>
+    </div>
+    <!-- Login Container -->
+    <main class="w-full max-w-[440px] relative z-10">
+        <!-- Logo Section -->
+        <div class="flex flex-col items-center mb-xl">
+            <div
+                class="w-12 h-12 bg-primary flex items-center justify-center rounded-xl mb-md shadow-lg shadow-primary/20">
+                <span class="material-symbols-outlined text-white text-[28px]"
+                    data-icon="account_balance">account_balance</span>
+            </div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">MyBudget</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Manage your finances with precision</p>
+        </div>
+        <!-- Card -->
+        <div class="glass-card rounded-[24px] p-xl">
+            <form class="space-y-lg" id="login-form">
+                <!-- Email Field -->
+                <div class="space-y-sm">
+                    <label class="block font-label-md text-label-md text-on-surface" for="email">Email Address</label>
+                    <div class="relative group">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] group-focus-within:text-primary transition-colors"
+                            data-icon="mail">mail</span>
+                        <input
+                            class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface placeholder:text-slate-400 input-focus transition-all"
+                            id="email" placeholder="name@company.com" required="" type="email" />
+                    </div>
+                </div>
+                <!-- Password Field -->
+                <div class="space-y-sm">
+                    <div class="flex justify-between items-center">
+                        <label class="block font-label-md text-label-md text-on-surface" for="password">Password</label>
+                        <a class="text-primary font-label-md text-label-md hover:underline decoration-primary/30"
+                            href="#">Forgot password?</a>
+                    </div>
+                    <div class="relative group">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] group-focus-within:text-primary transition-colors"
+                            data-icon="lock">lock</span>
+                        <input
+                            class="w-full pl-10 pr-10 py-3 bg-white border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface placeholder:text-slate-400 input-focus transition-all"
+                            id="password" placeholder="••••••••" required="" type="password" />
+                        <button
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors"
+                            type="button">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Remember Me -->
+                <div class="flex items-center">
+                    <input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20"
+                        id="remember" type="checkbox" />
+                    <label class="ml-2 font-body-md text-body-md text-on-surface-variant cursor-pointer select-none"
+                        for="remember">Remember me for 30 days</label>
+                </div>
+                <!-- Submit Button -->
+                <button
+                    class="w-full primary-btn bg-primary-container text-on-primary-container font-headline-md text-headline-md py-3.5 rounded-xl flex items-center justify-center gap-2 hover:bg-primary-container/90 active:bg-primary transition-colors"
+                    type="submit">
+                    <span>Log In</span>
+                    <span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+                </button>
+            </form>
+            <!-- Divider -->
+            <div class="relative my-xl">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-outline-variant/50"></div>
+                </div>
+                <div class="relative flex justify-center text-label-sm text-label-sm">
+                    <span class="bg-white px-md text-on-surface-variant font-medium">Or continue with</span>
+                </div>
+            </div>
+            <!-- Social Logins -->
+            <div class="grid grid-cols-2 gap-md">
+                <button
+                    class="flex items-center justify-center gap-2 py-2.5 border border-outline-variant rounded-xl hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+                    <img alt="Google" class="w-5 h-5"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7ppzfqBVWyOUoKv2J3QhJhnRf0IOX-P4M_UHidecpWNQyUTELzINGlTu5jmrqxeAjZksE9FnrPvyx6CoDsswo1MyLygIwf5Ar7xKoyGlFigFa7IE3UbKd8Zssq8fLPHEihGwJOmksKj77llOAkTi3qvKyu8tLEPL8HyFBH_GZLiLPw8FZ49WRd49pjz75l5A2eUEzmxW8XJnuiyPcEBmWq7jaxKMgj58FRy-Su0hhLpHhdfhnDrqfKx027QAn7BvEvde3rR01f5c" />
+                    <span class="font-label-md text-label-md text-on-surface">Google</span>
+                </button>
+                <button
+                    class="flex items-center justify-center gap-2 py-2.5 border border-outline-variant rounded-xl hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+                    <img alt="Apple" class="w-5 h-5"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8xLsbfcmoebztQGXqZJn9sygyx5-jznIWpCuiSlj1XNqZ_FfEyayvttffIU851_0L0J4yMEwSrYbc7J6M7VQzWufH2-Uk-d5iJ_4ln8LDMJyhVEsPgBrya_ypFGdsSuckkIGv66WlPQNIrAxoOaadNuMQYAb1hQM3OhfRSDGBTnCH6VW7OJfk5Ny3O4ireF0371VZa07HzSAfydg0nH4ziaVlVv15q8rPHUmNISsXYy-CRFjgFi78zkRKU4AHaH4tolZgQPRDc1Q" />
+                    <span class="font-label-md text-label-md text-on-surface">Apple</span>
+                </button>
+            </div>
+        </div>
+        <!-- Footer Footer -->
+        <p class="text-center mt-xl font-body-md text-body-md text-on-surface-variant">
+            Don't have an account?
+            <a class="text-primary font-semibold hover:underline decoration-primary/30" href="#">Create an account</a>
+        </p>
+        <!-- Terms -->
+        <footer class="mt-2xl flex justify-center gap-md font-label-sm text-label-sm text-outline">
+            <a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+            <span class="opacity-30">•</span>
+            <a class="hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+            <span class="opacity-30">•</span>
+            <a class="hover:text-on-surface transition-colors" href="#">Help Center</a>
+        </footer>
+    </main>
+    <!-- Micro-interaction Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Visual feedback for submit
+                const originalContent = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `
+                    <svg class="animate-spin h-5 w-5 text-on-primary-container" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>Authenticating...</span>
+                `;
+
+                // Simulate API call
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalContent;
+                    submitBtn.disabled = false;
+                    // In a real app, redirection would happen here
+                }, 1500);
+            });
+
+            // Password visibility toggle
+            const toggleBtn = loginForm.querySelector('button[type="button"]');
+            const passwordInput = document.getElementById('password');
+            let isVisible = false;
+
+            toggleBtn.addEventListener('click', () => {
+                isVisible = !isVisible;
+                passwordInput.type = isVisible ? 'text' : 'password';
+                toggleBtn.querySelector('span').textContent = isVisible ? 'visibility_off' : 'visibility';
+            });
+        });
+    </script>
+</body>
+
+</html>

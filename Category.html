@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Categories Management - MyBudget</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005321",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-dim": "#d4ddd0",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-container": "#ef9900",
+                        "error": "#ba1a1a",
+                        "on-surface": "#161d16",
+                        "surface": "#f3fcef",
+                        "on-primary-fixed": "#002109",
+                        "on-tertiary-fixed": "#2a1700",
+                        "inverse-primary": "#4ae176",
+                        "tertiary": "#855300",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#dce5d9",
+                        "primary-fixed": "#6bff8f",
+                        "on-primary-container": "#004b1e",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#ebf3e7",
+                        "inverse-surface": "#2a322a",
+                        "surface-tint": "#006e2f",
+                        "primary-container": "#22c55e",
+                        "on-secondary-fixed": "#001a42",
+                        "on-background": "#161d16",
+                        "on-secondary-container": "#fefcff",
+                        "secondary-container": "#2170e4",
+                        "surface-bright": "#f3fcef",
+                        "on-tertiary-container": "#5c3800",
+                        "outline-variant": "#bccbb9",
+                        "surface-container-high": "#e2ebde",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#3d4a3d",
+                        "surface-container-highest": "#dce5d9",
+                        "on-error": "#ffffff",
+                        "outline": "#6d7b6c",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#edf6ea",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e8f0e4",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "secondary": "#0058be",
+                        "primary": "#006e2f",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb8",
+                        "background": "#f3fcef",
+                        "secondary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "base": "4px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "caption": ["Inter"],
+                        "display": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #161d16;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .category-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -2px rgb(0 0 0 / 0.02);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <!-- SideNavBar (The Anchor) -->
+    <aside
+        class="fixed left-0 top-0 h-screen w-[260px] bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-r border-outline-variant/30 shadow-sm flex flex-col py-lg px-md hidden md:flex z-50">
+        <div class="mb-xl px-4">
+            <h1 class="font-headline-md text-headline-md font-extrabold text-primary tracking-tight">MyBudget</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Budget Management</p>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <!-- Mapping JSON labels and styles -->
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 group transition-all duration-200 ease-in-out active:scale-95"
+                href="./Dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-body-md text-body-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 group transition-all duration-200 ease-in-out active:scale-95"
+                href="./Transactions.html">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <span class="font-body-md text-body-md">Transactions</span>
+            </a>
+            <!-- ACTIVE: Categories -->
+            <a class="flex items-center gap-3 px-4 py-3 bg-primary-container/10 text-primary font-semibold rounded-lg transition-all duration-200 ease-in-out active:scale-95"
+                href="./Category.html">
+                <span class="material-symbols-outlined">category</span>
+                <span class="font-body-md text-body-md">Categories</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 group transition-all duration-200 ease-in-out active:scale-95"
+                href="./Bugets.html">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                <span class="font-body-md text-body-md">Budgets</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 group transition-all duration-200 ease-in-out active:scale-95"
+                href="./wallets.html">
+                <span class="material-symbols-outlined">account_balance</span>
+                <span class="font-body-md text-body-md">Wallets</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 group transition-all duration-200 ease-in-out active:scale-95"
+                href="./report.html">
+                <span class="material-symbols-outlined">assessment</span>
+                <span class="font-body-md text-body-md">Reports</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 group transition-all duration-200 ease-in-out active:scale-95"
+                href="./bill.html">
+                <span class="material-symbols-outlined">payments</span>
+                <span class="font-body-md text-body-md">Bills</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 group transition-all duration-200 ease-in-out active:scale-95"
+                href="#">
+                <span class="material-symbols-outlined">savings</span>
+                <span class="font-body-md text-body-md">Savings Goals</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 group transition-all duration-200 ease-in-out active:scale-95"
+                href="#">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="font-body-md text-body-md">Notifications</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50 group transition-all duration-200 ease-in-out active:scale-95"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-body-md text-body-md">Settings</span>
+            </a>
+        </nav>
+        <div class="mt-auto pt-lg border-t border-outline-variant/30">
+            <button
+                class="w-full bg-primary text-on-primary py-3 px-4 rounded-xl font-label-md text-label-md shadow-sm hover:opacity-90 active:scale-95 transition-all">
+                Learn More
+            </button>
+        </div>
+    </aside>
+    <!-- TopNavBar -->
+    <header
+        class="fixed top-0 right-0 w-full md:w-[calc(100%-260px)] h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 z-40 flex justify-between items-center px-lg">
+        <div class="flex items-center gap-md">
+            <button class="md:hidden p-2 hover:bg-surface-container-low rounded-full transition-colors">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="relative max-w-xs hidden sm:block">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+                <input
+                    class="w-full pl-10 pr-4 py-2 bg-white border border-outline-variant/50 rounded-full font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                    placeholder="Search categories..." type="text" />
+            </div>
+        </div>
+        <div class="flex items-center gap-md">
+            <button
+                class="flex items-center gap-2 px-3 py-1.5 hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full transition-colors cursor-pointer active:opacity-70">
+                <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                <span class="font-label-md text-label-md">Date Range</span>
+            </button>
+            <button class="p-2 hover:bg-surface-container-low rounded-full transition-colors relative">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+            </button>
+            <div
+                class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/50 overflow-hidden cursor-pointer active:opacity-70">
+                <img class="w-full h-full object-cover"
+                    data-alt="A professional headshot of a young entrepreneur in a modern office, soft natural lighting, high-end digital photography style with a shallow depth of field, wearing a minimalist neutral-toned sweater, conveying confidence and clarity."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD1uQPQSwRLiJnVbhRs3G7m-iixyJdWoRaCGCm8FrPVTuH2mgIXjb1pQzVj3jaIIe8FViQy6ckJr4FLt9HfHi_7_9q3VW6IlNM7UC3abSI94eyGPlA0uc_96r4nCEczxvUSIkLh7mdXIuwHFolmfTYbqO8pfNNWOVdSqpfFz51wZ2T6vH-ci0f7YvLPJ6ILvG55nc3rQ8BrQpq-_-q-o6W42nz5yjGcaJpMv4mP_gjksLsbZoloAqv4U_G2w7CE7C72qki4VPgLBQ" />
+            </div>
+        </div>
+    </header>
+    <!-- Main Canvas -->
+    <main class="pt-24 pb-12 px-lg md:ml-[260px] max-w-7xl mx-auto">
+        <!-- Header & Action Row -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
+            <div>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Categories Management</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-1">Organize and classify your spending
+                    habits.</p>
+            </div>
+            <div class="flex items-center gap-md">
+                <button
+                    class="flex items-center gap-2 px-md py-2.5 bg-white border border-outline-variant text-on-surface font-label-md text-label-md rounded-xl hover:bg-surface-container-low transition-colors shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">file_download</span>
+                    Export CSV
+                </button>
+                <button
+                    class="flex items-center gap-2 px-xl py-2.5 bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-md hover:bg-primary/90 transition-all active:scale-95">
+                    <span class="material-symbols-outlined text-[20px]">add</span>
+                    New Category
+                </button>
+            </div>
+        </div>
+        <!-- Bento Grid Layout for Categories -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-lg">
+            <!-- Category Card: Food & Dining -->
+            <div class="category-card bg-white rounded-xl border border-[#E5E7EB] p-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-md">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600">
+                            <span class="material-symbols-outlined text-[28px]" data-weight="fill">restaurant</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button
+                                class="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                            </button>
+                            <button
+                                class="p-1.5 hover:bg-red-50 hover:text-error rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Food &amp; Dining</h3>
+                    <p class="font-caption text-caption text-on-surface-variant mt-1">Restaurants, Groceries, Cafes</p>
+                </div>
+                <div class="mt-xl flex items-end justify-between">
+                    <div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block">Monthly Budget</span>
+                        <span class="font-headline-md text-headline-md text-on-surface">$800.00</span>
+                    </div>
+                    <div class="text-right">
+                        <span
+                            class="font-label-sm text-label-sm text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">Active</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Category Card: Shopping -->
+            <div class="category-card bg-white rounded-xl border border-[#E5E7EB] p-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-md">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
+                            <span class="material-symbols-outlined text-[28px]" data-weight="fill">shopping_bag</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button
+                                class="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                            </button>
+                            <button
+                                class="p-1.5 hover:bg-red-50 hover:text-error rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Shopping</h3>
+                    <p class="font-caption text-caption text-on-surface-variant mt-1">Clothing, Electronics, Home</p>
+                </div>
+                <div class="mt-xl flex items-end justify-between">
+                    <div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block">Monthly Budget</span>
+                        <span class="font-headline-md text-headline-md text-on-surface">$450.00</span>
+                    </div>
+                    <div class="text-right">
+                        <span
+                            class="font-label-sm text-label-sm text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Active</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Category Card: Housing -->
+            <div class="category-card bg-white rounded-xl border border-[#E5E7EB] p-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-md">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600">
+                            <span class="material-symbols-outlined text-[28px]" data-weight="fill">home_pin</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button
+                                class="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                            </button>
+                            <button
+                                class="p-1.5 hover:bg-red-50 hover:text-error rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Housing</h3>
+                    <p class="font-caption text-caption text-on-surface-variant mt-1">Rent, Mortgage, Utilities</p>
+                </div>
+                <div class="mt-xl flex items-end justify-between">
+                    <div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block">Monthly Budget</span>
+                        <span class="font-headline-md text-headline-md text-on-surface">$2,400.00</span>
+                    </div>
+                    <div class="text-right">
+                        <span
+                            class="font-label-sm text-label-sm text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Active</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Category Card: Transport -->
+            <div class="category-card bg-white rounded-xl border border-[#E5E7EB] p-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-md">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600">
+                            <span class="material-symbols-outlined text-[28px]" data-weight="fill">directions_car</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button
+                                class="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                            </button>
+                            <button
+                                class="p-1.5 hover:bg-red-50 hover:text-error rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Transport</h3>
+                    <p class="font-caption text-caption text-on-surface-variant mt-1">Gas, Maintenance, Uber, Bus</p>
+                </div>
+                <div class="mt-xl flex items-end justify-between">
+                    <div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block">Monthly Budget</span>
+                        <span class="font-headline-md text-headline-md text-on-surface">$300.00</span>
+                    </div>
+                    <div class="text-right">
+                        <span
+                            class="font-label-sm text-label-sm text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">Active</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Category Card: Entertainment -->
+            <div class="category-card bg-white rounded-xl border border-[#E5E7EB] p-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-md">
+                        <div class="w-12 h-12 rounded-xl bg-pink-100 flex items-center justify-center text-pink-600">
+                            <span class="material-symbols-outlined text-[28px]"
+                                data-weight="fill">confirmation_number</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button
+                                class="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                            </button>
+                            <button
+                                class="p-1.5 hover:bg-red-50 hover:text-error rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Entertainment</h3>
+                    <p class="font-caption text-caption text-on-surface-variant mt-1">Movies, Concerts, Games</p>
+                </div>
+                <div class="mt-xl flex items-end justify-between">
+                    <div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block">Monthly Budget</span>
+                        <span class="font-headline-md text-headline-md text-on-surface">$150.00</span>
+                    </div>
+                    <div class="text-right">
+                        <span
+                            class="font-label-sm text-label-sm text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full">Active</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Category Card: Health -->
+            <div class="category-card bg-white rounded-xl border border-[#E5E7EB] p-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-md">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-100 flex items-center justify-center text-cyan-600">
+                            <span class="material-symbols-outlined text-[28px]"
+                                data-weight="fill">health_and_safety</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button
+                                class="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                            </button>
+                            <button
+                                class="p-1.5 hover:bg-red-50 hover:text-error rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Health</h3>
+                    <p class="font-caption text-caption text-on-surface-variant mt-1">Medical, Gym, Insurance</p>
+                </div>
+                <div class="mt-xl flex items-end justify-between">
+                    <div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block">Monthly Budget</span>
+                        <span class="font-headline-md text-headline-md text-on-surface">$500.00</span>
+                    </div>
+                    <div class="text-right">
+                        <span
+                            class="font-label-sm text-label-sm text-cyan-600 bg-cyan-50 px-2 py-0.5 rounded-full">Active</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Category Card: Subscriptions -->
+            <div class="category-card bg-white rounded-xl border border-[#E5E7EB] p-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-md">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-600">
+                            <span class="material-symbols-outlined text-[28px]" data-weight="fill">subscriptions</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button
+                                class="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                            </button>
+                            <button
+                                class="p-1.5 hover:bg-red-50 hover:text-error rounded-lg transition-colors text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Subscriptions</h3>
+                    <p class="font-caption text-caption text-on-surface-variant mt-1">Netflix, Spotify, SaaS</p>
+                </div>
+                <div class="mt-xl flex items-end justify-between">
+                    <div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block">Monthly Budget</span>
+                        <span class="font-headline-md text-headline-md text-on-surface">$120.00</span>
+                    </div>
+                    <div class="text-right">
+                        <span
+                            class="font-label-sm text-label-sm text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Active</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Category Card: Add New (Placeholder/Trigger) -->
+            <div
+                class="category-card border-2 border-dashed border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center group cursor-pointer hover:bg-surface-container-low transition-all">
+                <div
+                    class="w-12 h-12 rounded-full bg-surface-container-high group-hover:bg-primary-container/20 flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[32px]">add_circle</span>
+                </div>
+                <span
+                    class="font-headline-md text-headline-md text-on-surface-variant group-hover:text-primary mt-md">Add
+                    Category</span>
+                <p class="font-caption text-caption text-on-surface-variant text-center mt-1">Define a new custom
+                    spending area</p>
+            </div>
+        </div>
+        <!-- Insights / Secondary Content (Bento Style) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg mt-2xl">
+            <div class="lg:col-span-2 bg-white rounded-xl border border-[#E5E7EB] p-lg">
+                <div class="flex items-center justify-between mb-lg">
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface">Category Distribution</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">How your budget is split across
+                            categories</p>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">pie_chart</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex justify-between font-label-md text-label-md">
+                            <span>Housing</span>
+                            <span>48%</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 rounded-full" style="width: 48%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between font-label-md text-label-md">
+                            <span>Food &amp; Dining</span>
+                            <span>16%</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-orange-500 rounded-full" style="width: 16%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between font-label-md text-label-md">
+                            <span>Health</span>
+                            <span>10%</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-500 rounded-full" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="bg-surface-container-low rounded-xl border border-outline-variant/30 p-lg relative overflow-hidden group">
+                <!-- Subtle Shader Placeholder -->
+                <div class="absolute inset-0 opacity-10 pointer-events-none group-hover:opacity-20 transition-opacity">
+
+                </div>
+                <div class="relative z-10 h-full flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface">Budget Health</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mt-2">You have 3 categories nearing
+                            their monthly limit. Review your spending to stay on track.</p>
+                    </div>
+                    <button
+                        class="mt-lg w-full bg-white text-on-surface py-2.5 rounded-xl border border-outline-variant font-label-md text-label-md hover:shadow-md transition-shadow">
+                        Optimize Budgets
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Success Feedback Notification (Hidden by Default) -->
+    <div class="fixed bottom-lg right-lg bg-inverse-surface text-inverse-on-surface px-xl py-md rounded-xl shadow-2xl flex items-center gap-md transform translate-y-24 transition-transform duration-300 z-[100]"
+        id="toast">
+        <span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+        <span class="font-label-md text-label-md">Category successfully updated</span>
+    </div>
+    <script>
+        // Micro-interactions and Toast logic
+        const toast = document.getElementById('toast');
+        const showToast = (message) => {
+            toast.querySelector('span:last-child').textContent = message;
+            toast.classList.remove('translate-y-24');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24');
+            }, 3000);
+        };
+
+        // Example trigger for edit buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (btn.innerHTML.includes('edit')) {
+                    showToast('Opening category editor...');
+                } else if (btn.innerHTML.includes('delete')) {
+                    const confirmDelete = confirm('Are you sure you want to delete this category?');
+                    if (confirmDelete) showToast('Category deleted successfully');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

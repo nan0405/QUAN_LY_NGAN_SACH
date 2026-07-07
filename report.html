@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Financial Reports | MyBudget</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E5E7EB;
+            border-radius: 10px;
+        }
+
+        .chart-grid-line {
+            stroke: #E5E7EB;
+            stroke-dasharray: 4;
+        }
+
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .animate-draw {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 2s ease-out forwards;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005321",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-dim": "#d4ddd0",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-container": "#ef9900",
+                        "error": "#ba1a1a",
+                        "on-surface": "#161d16",
+                        "surface": "#f3fcef",
+                        "on-primary-fixed": "#002109",
+                        "on-tertiary-fixed": "#2a1700",
+                        "inverse-primary": "#4ae176",
+                        "tertiary": "#855300",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#dce5d9",
+                        "primary-fixed": "#6bff8f",
+                        "on-primary-container": "#004b1e",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#ebf3e7",
+                        "inverse-surface": "#2a322a",
+                        "surface-tint": "#006e2f",
+                        "primary-container": "#22c55e",
+                        "on-secondary-fixed": "#001a42",
+                        "on-background": "#161d16",
+                        "on-secondary-container": "#fefcff",
+                        "secondary-container": "#2170e4",
+                        "surface-bright": "#f3fcef",
+                        "on-tertiary-container": "#5c3800",
+                        "outline-variant": "#bccbb9",
+                        "surface-container-high": "#e2ebde",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#3d4a3d",
+                        "surface-container-highest": "#dce5d9",
+                        "on-error": "#ffffff",
+                        "outline": "#6d7b6c",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#edf6ea",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e8f0e4",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "secondary": "#0058be",
+                        "primary": "#006e2f",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb8",
+                        "background": "#f3fcef",
+                        "secondary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "base": "4px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "caption": ["Inter"],
+                        "display": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface font-body-md custom-scrollbar overflow-x-hidden">
+    <!-- Sidebar Navigation -->
+    <aside
+        class="fixed left-0 top-0 h-screen w-[260px] bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-r border-outline-variant/30 dark:border-outline/20 shadow-sm flex flex-col py-lg px-md z-50">
+        <div class="mb-xl px-4">
+            <h1 class="font-headline-md text-headline-md font-bold text-primary">MyBudget</h1>
+            <p class="text-on-surface-variant font-label-md">Budget Management</p>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50"
+                href="./Dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-body-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50"
+                href="./Transactions.html">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <span class="font-body-md">Transactions</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50"
+                href="./Categories.html">
+                <span class="material-symbols-outlined">category</span>
+                <span class="font-body-md">Categories</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50"
+                href="./Bugets.html">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                <span class="font-body-md">Budgets</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50"
+                href="./wallets.html">
+                <span class="material-symbols-outlined">account_balance</span>
+                <span class="font-body-md">Wallets</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 bg-primary-container/10 text-primary font-semibold rounded-lg"
+                href="./report.html">
+                <span class="material-symbols-outlined">assessment</span>
+                <span class="font-body-md">Reports</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50"
+                href="./bill.html">
+                <span class="material-symbols-outlined">payments</span>
+                <span class="font-body-md">Bills</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high/50"
+                href="#">
+                <span class="material-symbols-outlined">savings</span>
+                <span class="font-body-md">Savings Goals</span>
+            </a>
+        </nav>
+        <div class="mt-auto border-t border-outline-variant/20 pt-lg space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors"
+                href="#">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="font-body-md">Notifications</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-body-md">Settings</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-[260px] min-h-screen">
+        <!-- Top Navigation Bar -->
+        <header
+            class="h-16 sticky top-0 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 px-lg flex justify-between items-center z-40">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+                    <input
+                        class="pl-10 pr-4 py-2 bg-white border border-outline-variant rounded-full text-label-md focus:outline-none focus:ring-2 focus:ring-primary/20 w-64"
+                        placeholder="Search reports..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-md">
+                <button
+                    class="flex items-center gap-2 px-md py-2 border border-outline-variant rounded-lg text-label-md hover:bg-surface-container-low transition-colors active:opacity-70">
+                    <span class="material-symbols-outlined text-md">calendar_today</span>
+                    <span>Jan 1, 2024 - Dec 31, 2024</span>
+                </button>
+                <div class="flex items-center gap-3 pl-md border-l border-outline-variant/30">
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30">
+                        <img class="w-full h-full object-cover"
+                            data-alt="Professional studio portrait of a corporate financial analyst with a neutral background, wearing a modern business casual outfit, high-key lighting, soft focus on the background, 8k resolution, minimalist aesthetic."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhuNEypf37FdAeuy3miyPgLcqb1U_hfAlnoLiQfZ_0iEeoHrK2ISxKAFPwJFLOMFm3jrPjNNe5hJt0fcBmDND9xkUn5eGtIt6dCbpJvlh51QLkB_05wdPVgWacqIdk-tEW2HvRo446wUXDJOP1khJGo-VPIZTTXjm-zMl7cdEAzdugLxlVqAotu1w4U-6WkJSS27o-cDEuvHu-cHRdMdZ___I-0nyl9Pk_0J-VyHLMFyE8nXSGncfoMyt74vUP92dOwDpo3xQc5QM" />
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="p-lg max-w-[1280px] mx-auto space-y-lg">
+            <!-- Page Header -->
+            <div class="flex justify-between items-end">
+                <div>
+                    <h2 class="font-display text-display text-on-surface">Financial Reports</h2>
+                    <p class="font-body-lg text-on-surface-variant mt-base">Comprehensive analysis of your annual
+                        performance and habits.</p>
+                </div>
+                <div class="flex gap-md">
+                    <button
+                        class="flex items-center gap-2 px-lg py-md border border-outline-variant rounded-xl text-label-md bg-white hover:bg-surface-container-low transition-all font-semibold">
+                        <span class="material-symbols-outlined text-md">inventory</span>
+                        Export CSV
+                    </button>
+                    <button
+                        class="flex items-center gap-2 px-lg py-md bg-primary text-on-primary rounded-xl text-label-md hover:bg-primary/90 transition-all font-semibold shadow-sm">
+                        <span class="material-symbols-outlined text-md">download</span>
+                        Download PDF
+                    </button>
+                </div>
+            </div>
+            <!-- Dashboard Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-lg">
+                <div class="bg-white p-lg rounded-xl border border-outline-variant shadow-sm flex flex-col">
+                    <span class="text-label-sm text-on-surface-variant mb-base">Total Net Profit</span>
+                    <span class="text-headline-lg font-bold text-primary">$124,500.00</span>
+                    <div class="flex items-center gap-1 mt-md text-primary">
+                        <span class="material-symbols-outlined text-sm">trending_up</span>
+                        <span class="text-label-sm">+12.5% vs LY</span>
+                    </div>
+                </div>
+                <div class="bg-white p-lg rounded-xl border border-outline-variant shadow-sm flex flex-col">
+                    <span class="text-label-sm text-on-surface-variant mb-base">Avg. Monthly Spend</span>
+                    <span class="text-headline-lg font-bold text-on-surface">$8,420.00</span>
+                    <div class="flex items-center gap-1 mt-md text-error">
+                        <span class="material-symbols-outlined text-sm">trending_up</span>
+                        <span class="text-label-sm">+4.2% vs LY</span>
+                    </div>
+                </div>
+                <div class="bg-white p-lg rounded-xl border border-outline-variant shadow-sm flex flex-col">
+                    <span class="text-label-sm text-on-surface-variant mb-base">Savings Rate</span>
+                    <span class="text-headline-lg font-bold text-on-surface">32.4%</span>
+                    <div class="flex items-center gap-1 mt-md text-primary">
+                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                        <span class="text-label-sm">On Track</span>
+                    </div>
+                </div>
+                <div class="bg-white p-lg rounded-xl border border-outline-variant shadow-sm flex flex-col">
+                    <span class="text-label-sm text-on-surface-variant mb-base">Burn Rate</span>
+                    <span class="text-headline-lg font-bold text-on-surface">$6,100.00</span>
+                    <div class="flex items-center gap-1 mt-md text-on-surface-variant">
+                        <span class="material-symbols-outlined text-sm">remove</span>
+                        <span class="text-label-sm">Stable</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Bento Grid - Charts -->
+            <div class="grid grid-cols-12 gap-lg">
+                <!-- Main Trend Chart -->
+                <div class="col-span-12 lg:col-span-8 bg-white p-lg rounded-xl border border-outline-variant shadow-sm">
+                    <div class="flex justify-between items-center mb-xl">
+                        <div>
+                            <h3 class="font-headline-md text-headline-md">Monthly Cashflow Trend</h3>
+                            <p class="text-label-sm text-on-surface-variant">Comparison between revenue and expenses</p>
+                        </div>
+                        <div class="flex gap-md">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-primary"></span>
+                                <span class="text-label-sm">Revenue</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-secondary"></span>
+                                <span class="text-label-sm">Expenses</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative h-[300px] w-full mt-lg">
+                        <svg class="w-full h-full" viewbox="0 0 800 300">
+                            <!-- Grid Lines -->
+                            <line class="chart-grid-line" stroke-width="1" x1="0" x2="800" y1="50" y2="50"></line>
+                            <line class="chart-grid-line" stroke-width="1" x1="0" x2="800" y1="125" y2="125"></line>
+                            <line class="chart-grid-line" stroke-width="1" x1="0" x2="800" y1="200" y2="200"></line>
+                            <line class="chart-grid-line" stroke-width="1" x1="0" x2="800" y1="275" y2="275"></line>
+                            <!-- Area Fills -->
+                            <path
+                                d="M0,275 L100,220 L200,240 L300,180 L400,200 L500,120 L600,140 L700,90 L800,100 L800,275 L0,275 Z"
+                                fill="rgba(0, 110, 47, 0.05)"></path>
+                            <!-- Lines -->
+                            <path class="animate-draw"
+                                d="M0,275 L100,220 L200,240 L300,180 L400,200 L500,120 L600,140 L700,90 L800,100"
+                                fill="none" stroke="#006e2f" stroke-width="3"></path>
+                            <path class="animate-draw"
+                                d="M0,275 L100,250 L200,260 L300,220 L400,240 L500,180 L600,200 L700,160 L800,170"
+                                fill="none" stroke="#0058be" stroke-width="3" style="animation-delay: 0.5s;"></path>
+                            <!-- Interaction Dots -->
+                            <circle class="cursor-pointer transition-transform hover:scale-150" cx="500" cy="120"
+                                fill="#006e2f" r="6"></circle>
+                            <circle class="cursor-pointer transition-transform hover:scale-150" cx="500" cy="180"
+                                fill="#0058be" r="6"></circle>
+                        </svg>
+                        <!-- Tooltip Placeholder -->
+                        <div
+                            class="absolute top-[80px] left-[460px] glass-panel border border-outline-variant rounded-lg p-md shadow-lg pointer-events-none">
+                            <p class="text-label-sm font-bold">June 2024</p>
+                            <p class="text-caption text-primary">Rev: $14,200</p>
+                            <p class="text-caption text-secondary">Exp: $9,100</p>
+                        </div>
+                        <div
+                            class="flex justify-between mt-md px-base text-caption text-on-surface-variant font-medium">
+                            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Heatmap Legend/Category -->
+                <div
+                    class="col-span-12 lg:col-span-4 bg-white p-lg rounded-xl border border-outline-variant shadow-sm flex flex-col h-full">
+                    <h3 class="font-headline-md text-headline-md mb-xl">Category Breakdown</h3>
+                    <div class="space-y-lg flex-1">
+                        <div class="space-y-sm">
+                            <div class="flex justify-between text-label-md">
+                                <span>Housing &amp; Utilities</span>
+                                <span class="font-bold">$45,200</span>
+                            </div>
+                            <div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+                                <div class="h-full bg-primary w-[38%] rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-sm">
+                            <div class="flex justify-between text-label-md">
+                                <span>Business Operations</span>
+                                <span class="font-bold">$32,100</span>
+                            </div>
+                            <div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+                                <div class="h-full bg-secondary w-[28%] rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-sm">
+                            <div class="flex justify-between text-label-md">
+                                <span>Travel &amp; Transport</span>
+                                <span class="font-bold">$12,400</span>
+                            </div>
+                            <div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+                                <div class="h-full bg-tertiary-container w-[15%] rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-sm">
+                            <div class="flex justify-between text-label-md">
+                                <span>Subscriptions &amp; SaaS</span>
+                                <span class="font-bold">$8,200</span>
+                            </div>
+                            <div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+                                <div class="h-full bg-outline w-[10%] rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="mt-xl w-full py-md border border-outline-variant rounded-xl text-label-md font-semibold hover:bg-surface-container-low transition-all">
+                        View Detailed Log
+                    </button>
+                </div>
+                <!-- Spending Heatmap -->
+                <div class="col-span-12 bg-white p-lg rounded-xl border border-outline-variant shadow-sm">
+                    <div class="flex justify-between items-center mb-lg">
+                        <div>
+                            <h3 class="font-headline-md text-headline-md">Daily Spending Intensity</h3>
+                            <p class="text-label-sm text-on-surface-variant">Visualizing your spending patterns over the
+                                last 6 months</p>
+                        </div>
+                        <div class="flex items-center gap-sm">
+                            <span class="text-caption text-on-surface-variant">Less</span>
+                            <div class="flex gap-1">
+                                <div class="w-4 h-4 bg-surface-container rounded-[2px]"></div>
+                                <div class="w-4 h-4 bg-primary/20 rounded-[2px]"></div>
+                                <div class="w-4 h-4 bg-primary/40 rounded-[2px]"></div>
+                                <div class="w-4 h-4 bg-primary/70 rounded-[2px]"></div>
+                                <div class="w-4 h-4 bg-primary rounded-[2px]"></div>
+                            </div>
+                            <span class="text-caption text-on-surface-variant">More</span>
+                        </div>
+                    </div>
+                    <div class="w-full overflow-x-auto pb-md">
+                        <div class="min-w-[1000px]">
+                            <div class="grid grid-flow-col grid-rows-7 gap-1">
+                                <!-- JS would usually populate this, let's create a visual representation -->
+                                <!-- We'll mock about 26 weeks (6 months) -->
+                                <div class="row-span-7 pr-4 grid grid-rows-7 gap-1">
+                                    <span class="text-[10px] h-4 flex items-center text-on-surface-variant">Mon</span>
+                                    <span class="text-[10px] h-4 flex items-center"></span>
+                                    <span class="text-[10px] h-4 flex items-center text-on-surface-variant">Wed</span>
+                                    <span class="text-[10px] h-4 flex items-center"></span>
+                                    <span class="text-[10px] h-4 flex items-center text-on-surface-variant">Fri</span>
+                                    <span class="text-[10px] h-4 flex items-center"></span>
+                                    <span class="text-[10px] h-4 flex items-center text-on-surface-variant">Sun</span>
+                                </div>
+                                <!-- Heatmap Cells Mapped -->
+                                <script>
+                                    const intensity = ['bg-surface-container', 'bg-primary/20', 'bg-primary/40', 'bg-primary/70', 'bg-primary'];
+                                    for (let i = 0; i < 364; i++) {
+                                        const randIdx = Math.floor(Math.random() * intensity.length);
+                                        document.write(`<div class="w-4 h-4 rounded-[2px] ${intensity[randIdx]} hover:ring-2 hover:ring-primary hover:ring-offset-1 transition-all cursor-crosshair"></div>`);
+                                    }
+                                </script>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Recent Generated Reports Table -->
+                <div class="col-span-12 bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+                    <div class="p-lg border-b border-outline-variant">
+                        <h3 class="font-headline-md text-headline-md">Recent Export History</h3>
+                    </div>
+                    <table class="w-full text-left">
+                        <thead
+                            class="bg-surface-container-low text-label-sm text-on-surface-variant uppercase tracking-wider">
+                            <tr>
+                                <th class="px-lg py-md font-semibold">Report Name</th>
+                                <th class="px-lg py-md font-semibold">Type</th>
+                                <th class="px-lg py-md font-semibold">Generated Date</th>
+                                <th class="px-lg py-md font-semibold text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/30 text-body-md">
+                            <tr class="hover:bg-surface-container-low transition-colors group">
+                                <td class="px-lg py-md font-medium">Q1-Financial-Summary-2024.pdf</td>
+                                <td class="px-lg py-md">
+                                    <span
+                                        class="px-2 py-1 bg-primary/10 text-primary rounded-md text-caption font-bold">PDF</span>
+                                </td>
+                                <td class="px-lg py-md text-on-surface-variant">Oct 12, 2024</td>
+                                <td class="px-lg py-md text-right">
+                                    <button
+                                        class="text-primary hover:underline font-semibold flex items-center gap-1 ml-auto">
+                                        <span class="material-symbols-outlined text-sm">download</span> Download
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface-container-low transition-colors">
+                                <td class="px-lg py-md font-medium">Monthly-Transactions-September.csv</td>
+                                <td class="px-lg py-md">
+                                    <span
+                                        class="px-2 py-1 bg-secondary/10 text-secondary rounded-md text-caption font-bold">CSV</span>
+                                </td>
+                                <td class="px-lg py-md text-on-surface-variant">Oct 01, 2024</td>
+                                <td class="px-lg py-md text-right">
+                                    <button
+                                        class="text-primary hover:underline font-semibold flex items-center gap-1 ml-auto">
+                                        <span class="material-symbols-outlined text-sm">download</span> Download
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface-container-low transition-colors">
+                                <td class="px-lg py-md font-medium">Tax-Season-Expenditure-Forecast.pdf</td>
+                                <td class="px-lg py-md">
+                                    <span
+                                        class="px-2 py-1 bg-primary/10 text-primary rounded-md text-caption font-bold">PDF</span>
+                                </td>
+                                <td class="px-lg py-md text-on-surface-variant">Sep 28, 2024</td>
+                                <td class="px-lg py-md text-right">
+                                    <button
+                                        class="text-primary hover:underline font-semibold flex items-center gap-1 ml-auto">
+                                        <span class="material-symbols-outlined text-sm">download</span> Download
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- Footer -->
+        <footer class="p-lg mt-xl text-center text-on-surface-variant border-t border-outline-variant/30">
+            <p class="text-caption">© 2024 MyBudget Management. All financial data is encrypted and secure. Precision in
+                every penny.</p>
+        </footer>
+    </main>
+    <!-- Floating Quick Insights (Micro Interaction) -->
+    <div class="fixed bottom-lg right-lg glass-panel border border-primary/20 shadow-xl rounded-2xl p-lg flex items-center gap-md max-w-sm translate-y-24 opacity-0 transition-all duration-500 z-50"
+        id="insight-toast">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined">lightbulb</span>
+        </div>
+        <div>
+            <p class="font-bold text-label-md">Spending Insight</p>
+            <p class="text-body-md text-on-surface-variant leading-tight">You saved 15% more on utilities this month
+                compared to July!</p>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface" onclick="closeInsight()">
+            <span class="material-symbols-outlined text-sm">close</span>
+        </button>
+    </div>
+    <script>
+        // Micro-interactions
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const toast = document.getElementById('insight-toast');
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            }, 3000);
+        });
+
+        function closeInsight() {
+            const toast = document.getElementById('insight-toast');
+            toast.classList.add('opacity-0', 'translate-x-full');
+        }
+
+        // Toggle hover states for chart points
+        document.querySelectorAll('circle').forEach(circle => {
+            circle.addEventListener('mouseenter', function () {
+                this.setAttribute('r', '10');
+            });
+            circle.addEventListener('mouseleave', function () {
+                this.setAttribute('r', '6');
+            });
+        });
+    </script>
+</body>
+
+</html>
